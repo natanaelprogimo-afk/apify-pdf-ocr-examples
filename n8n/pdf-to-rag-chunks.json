@@ -1,0 +1,25 @@
+{
+  "name": "PDF to RAG chunks with page citations",
+  "nodes": [
+    { "id": "1", "name": "Run manually", "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1, "position": [0, 0], "parameters": {} },
+    { "id": "2", "name": "Extract PDF", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [220, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/cast_hillcrest~pdf-to-markdown-rag/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{ \"urls\": [\"https://arxiv.org/pdf/1706.03762\"] }",
+        "options": { "timeout": 300000 }
+      } },
+    { "id": "3", "name": "One item per chunk", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [440, 0],
+      "parameters": { "jsCode": "return $input.all().flatMap(({ json }) => {\n  if (json.status !== 'ok') throw new Error(json.error);\n  return json.chunks.map((c) => ({ json: { source: json.url, ...c } }));\n});" } }
+  ],
+  "connections": {
+    "Run manually": { "main": [[{ "node": "Extract PDF", "type": "main", "index": 0 }]] },
+    "Extract PDF": { "main": [[{ "node": "One item per chunk", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": {}
+}
