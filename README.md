@@ -5,6 +5,8 @@ Small, dependency-free examples for two paid Apify Actors that I publish (built 
 - [PDF to Markdown for RAG](https://apify.com/cast_hillcrest/pdf-to-markdown-rag): Markdown plus chunks that keep page numbers and section headings.
 - [Image to Text OCR](https://apify.com/cast_hillcrest/image-to-text-ocr): text, line positions and confidence from image URLs.
 
+Tutorial: [PDF to RAG chunks that cite the page](docs/rag-chunks-with-page-citations.md).
+
 ## Run
 
 Get your API token in Apify Console (Settings, then API & Integrations) and keep it out of your code:
